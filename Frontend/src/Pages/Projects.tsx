@@ -55,17 +55,17 @@ const Projects = () => {
       category: "Game Development",
       featured: true
     },
-    {
-      id: 2,
-      name: "Portfolio Website",
-      detail: "A professional portfolio website showcasing projects and skills with modern UI/UX design. Features smooth animations, responsive layout, and contact form integration.",
-      img: protfolioWebsiteImg,
-      gitUrl: "https://github.com/adityaauchar24/Protfolio",
-      liveUrl: "https://protfolio-frontend-ytfj.onrender.com",
-      technologies: ["React.js", "Node.js", "MongoDB", "Redux"],
-      category: "Web Development",
-      featured: true
-    },
+   {
+  id: 2,
+  name: "School Website Optimization",
+  detail: "A full-stack school website demonstration focused on performance, technical SEO, accessibility, and Core Web Vitals. Features a React + Vite frontend, animated UI components, an Express + MongoDB backend, and a validated enquiry form.",
+  img: protfolioWebsiteImg, // Replace with your actual school website image variable
+  gitUrl: "https://github.com/adityaauchar24/school-website-optimization",
+  liveUrl: "https://school-frontend-zcnv.onrender.com",
+  technologies: ["React.js", "Vite", "TypeScript", "Tailwind CSS", "Node.js", "Express", "MongoDB"],
+  category: "Web Development",
+  featured: true
+},
     {
       id: 3,
       name: "Business Website",
