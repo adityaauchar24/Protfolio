@@ -3,9 +3,6 @@ import User from "../MongoDB/model.js";
 
 const router = express.Router();
 
-/* ------------------------------------------------------------
-   POST /api/contact  — create new submission
-   ------------------------------------------------------------ */
 router.post("/", async (req, res) => {
   try {
     const { fullname, email, address, message } = req.body || {};
@@ -61,20 +58,15 @@ router.post("/", async (req, res) => {
   }
 });
 
-/* ------------------------------------------------------------
-   GET /api/contact
-   ------------------------------------------------------------ */
 router.get("/", async (req, res) => {
   try {
     const page = Math.max(1, parseInt(String(req.query.page || "1"), 10) || 1);
     const limit = Math.max(1, Math.min(100, parseInt(String(req.query.limit || "10"), 10) || 10));
     const skip = (page - 1) * limit;
-
     const [users, total] = await Promise.all([
       User.find().sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
       User.countDocuments(),
     ]);
-
     res.json({
       success: true,
       data: users,
@@ -87,9 +79,6 @@ router.get("/", async (req, res) => {
   }
 });
 
-/* ------------------------------------------------------------
-   GET /api/contact/count  — BEFORE /:id
-   ------------------------------------------------------------ */
 router.get("/count", async (_req, res) => {
   try {
     const count = await User.countDocuments();
@@ -100,9 +89,6 @@ router.get("/count", async (_req, res) => {
   }
 });
 
-/* ------------------------------------------------------------
-   GET /api/contact/recent  — BEFORE /:id
-   ------------------------------------------------------------ */
 router.get("/recent", async (_req, res) => {
   try {
     const recent = await User.find().sort({ createdAt: -1 }).limit(5).lean();
@@ -113,9 +99,6 @@ router.get("/recent", async (_req, res) => {
   }
 });
 
-/* ------------------------------------------------------------
-   GET /api/contact/:id
-   ------------------------------------------------------------ */
 router.get("/:id", async (req, res) => {
   try {
     const user = await User.findById(req.params.id).lean();

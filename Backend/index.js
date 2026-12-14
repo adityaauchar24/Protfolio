@@ -5,18 +5,16 @@ import compression from "compression";
 import rateLimit from "express-rate-limit";
 import dotenv from "dotenv";
 import connectDB from "./MongoDB/connection.js";
-import usersRouter from "./routes/users.js";
+import usersRouter from "./Routes/users.js";
 
 dotenv.config();
 
 const app = express();
 const PORT = Number(process.env.PORT) || 10000;
 
-/* ---------------- Security & perf middleware ---------------- */
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
 app.use(compression());
 
-/* ---------------- CORS allowlist ---------------- */
 const configured = (process.env.CORS_ORIGIN || "")
   .split(",")
   .map((o) => o.trim())
@@ -36,7 +34,7 @@ const allowedOrigins = Array.from(
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin) return callback(null, true); // curl, Postman, mobile
+      if (!origin) return callback(null, true);
       if (allowedOrigins.includes(origin)) return callback(null, true);
       console.warn("🚫 CORS blocked origin:", origin);
       return callback(new Error("Not allowed by CORS"));
@@ -49,7 +47,6 @@ app.use(
 
 app.use(express.json({ limit: "100kb" }));
 
-/* ---------------- Rate limiting ---------------- */
 const limiter = rateLimit({
   windowMs: Number(process.env.RATE_LIMIT_WINDOW || 15) * 60 * 1000,
   max: Number(process.env.RATE_LIMIT_MAX || 100),
@@ -59,7 +56,6 @@ const limiter = rateLimit({
 });
 app.use("/api", limiter);
 
-/* ---------------- Health / root ---------------- */
 app.get("/", (_req, res) => {
   res.json({
     success: true,
@@ -78,10 +74,8 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
-/* ---------------- Routes ---------------- */
 app.use("/api/contact", usersRouter);
 
-/* ---------------- 404 + error handlers ---------------- */
 app.use((_req, res) => {
   res.status(404).json({ success: false, error: "Route not found" });
 });
@@ -94,7 +88,6 @@ app.use((err, _req, res, _next) => {
   });
 });
 
-/* ---------------- Start ---------------- */
 const start = async () => {
   try {
     await connectDB();
